@@ -7,7 +7,7 @@ import syneUrl from '@fontsource-variable/syne/files/syne-latin-wght-normal.woff
 import outfitUrl from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { SITE } from '../lib/data';
+import { SITE } from '../lib/site';
 
 interface Props {
   title?: string;
@@ -24,7 +24,7 @@ const {
   title,
   description = SITE.description,
   image = '/og-default.jpg',
-  imageAlt = 'Syeed Fahim — free resources for designers',
+  imageAlt = 'Syeed Hossain Fahim — video editor and AI visual storyteller',
   imageWidth = 1200,
   imageHeight = 630,
   type = 'website',
@@ -32,7 +32,7 @@ const {
   jsonLd,
 } = Astro.props;
 
-const fullTitle = title ? `${title} · ${SITE.short}` : `Free Resource Hub for Designers · ${SITE.short}`;
+const fullTitle = title ? `${title} · ${SITE.short}` : `${SITE.title} · ${SITE.short}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const imageUrl = new URL(image, Astro.site).href;
 ---
@@ -63,7 +63,7 @@ const imageUrl = new URL(image, Astro.site).href;
     <!-- Open Graph (also read by Pinterest rich pins) -->
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:type" content={type} />
-    <meta property="og:title" content={title ?? 'Free Resource Hub for Designers'} />
+    <meta property="og:title" content={title ?? SITE.title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={imageUrl} />
@@ -78,7 +78,7 @@ const imageUrl = new URL(image, Astro.site).href;
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title ?? 'Free Resource Hub for Designers'} />
+    <meta name="twitter:title" content={title ?? SITE.title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
     <meta name="twitter:image:alt" content={imageAlt} />

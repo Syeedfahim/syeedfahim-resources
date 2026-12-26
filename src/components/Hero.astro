@@ -1,20 +1,7 @@
 ---
-import { posts, thumb, formatDate } from '../lib/data';
 import { PROFILE } from '../data/work';
+import { STRIP as cards } from '../data/strip';
 import Icon from './Icon.astro';
-
-// Fill the ring with slides from the latest posts (newest first), 8–12 cards.
-type Card = { src: string; href: string; alt: string };
-let cards: Card[] = [];
-for (const p of posts) {
-  p.slides.forEach((s, i) =>
-    cards.push({ src: thumb(s), href: `/p/${p.slug}/`, alt: `${p.title} — slide ${i + 1} (${formatDate(p.date)})` }),
-  );
-  if (cards.length >= 12) break;
-}
-cards = cards.slice(0, 12);
-while (cards.length > 0 && cards.length < 8) cards = cards.concat(cards).slice(0, 8);
-const latest = posts[0];
 ---
 <!-- Header from syeedfahim.netlify.app: big portrait behind the title, moves gently with the mouse -->
 <section class="hero" aria-labelledby="hero-title">
@@ -37,10 +24,10 @@ const latest = posts[0];
       </h1>
     </div>
     <div class="hero__right hero__in" style="--d:4">
-      <p>I’m <strong>Syeed Hossain Fahim</strong> — blending design and content development. Currently serving as Content Developer at <strong>lustmanager.com</strong>, while exploring the intersection of AI, visuals and storytelling — and sharing free design resources every day.</p>
+      <p>I’m <strong>Syeed Hossain Fahim</strong> — blending design and content development. Currently serving as Content Developer at <strong>lustmanager.com</strong>, while exploring the intersection of AI, visuals and video storytelling.</p>
       <div class="hero__ctas">
-        <a class="btn btn-primary" href="/work/" data-magnetic>View Work <Icon name="arrow-right" /></a>
-        <a class="btn btn-ghost" href="/resources/" data-magnetic>Free resources</a>
+        <a class="btn btn-primary" href="/reels/" data-magnetic>Watch my reels <Icon name="arrow-right" /></a>
+        <a class="btn btn-ghost" href="/work/" data-magnetic>View work</a>
         <a class="btn btn-ghost" href={PROFILE.linkedin} target="_blank" rel="noopener">LinkedIn <Icon name="linkedin" /></a>
       </div>
     </div>
@@ -51,21 +38,21 @@ const latest = posts[0];
 {cards.length > 0 && (
   <section class="spin" data-spin aria-labelledby="spin-title">
     <div class="container spin__label">
-      <h2 id="spin-title" class="eyebrow">Today’s free drops</h2>
-      <a href={latest ? `/p/${latest.slug}/` : '/resources/'}>Open the latest post →</a>
+      <h2 id="spin-title" class="eyebrow">Selected frames</h2>
+      <a href="/work/">See all work →</a>
     </div>
     <div
       class="spin__stage"
       tabindex="0"
       role="region"
       aria-roledescription="carousel"
-      aria-label="Latest post covers. Drag, or use the left and right arrow keys to spin. Press Enter to open the post at the front."
+      aria-label="Selected work. Drag, or use the left and right arrow keys to spin. Press Enter to open the work page."
       data-stage
     >
       <div class="spin__ring" data-ring style={`--n:${cards.length}`}>
         {cards.map((c, i) => (
-          <a class="spin__card" href={c.href} tabindex="-1" style={`--i:${i}`} draggable="false" data-card>
-            <img src={c.src} alt={c.alt} width="480" height="600" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+          <a class="spin__card" href="/work/" tabindex="-1" style={`--i:${i}`} draggable="false" data-card>
+            <img src={c.src} alt={c.title} width="480" height="600" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
           </a>
         ))}
       </div>
@@ -135,7 +122,7 @@ const latest = posts[0];
   @keyframes rise-line { from { transform: translateY(110%) rotate(2deg); } }
   @keyframes pop { from { opacity: 0; scale: 1.08; filter: blur(10px); } }
 
-  /* 3D carousel of the latest post slides */
+  /* 3D carousel of selected work */
   .spin { position: relative; z-index: 2; background: var(--bg); padding: var(--s-4) 0 var(--s-6); margin-top: -24px; overflow-x: clip; }
   .spin__label { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); }
   .spin__label a { color: var(--accent); font-weight: 600; font-size: 0.9rem; text-decoration: none; }

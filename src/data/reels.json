@@ -1,0 +1,27 @@
+{
+  "categories": [
+    {"id": "talking-head", "name": "Talking head", "text": "Speaker videos edited with captions, motion graphics and app screens."},
+    {"id": "talk-edits", "name": "Talk edits", "text": "Talks and podcasts cut into short videos with kinetic type, visual metaphors and sound design."},
+    {"id": "motion-graphics", "name": "Motion graphics", "text": "Animated type, shapes and scenes that carry one idea."},
+    {"id": "story", "name": "Story & reminders", "text": "Cinematic short stories with a message to keep."},
+    {"id": "ads", "name": "Ads & promos", "text": "Product, book and campaign videos for brands."},
+    {"id": "long", "name": "Long videos", "text": "History and storytelling videos on YouTube."}
+  ],
+  "reels": [
+    {"id": "video-for-you", "category": "talking-head", "title": "এই ভিডিওটা তোমার জন্য", "note": "LustManager", "file": "/reels/video-for-you.mp4"},
+    {"id": "new-year-2027", "category": "talking-head", "title": "নতুন বছর ২০২৭", "note": "LustManager", "file": "/reels/new-year-2027.mp4"},
+    {"id": "blocker-features", "category": "talking-head", "title": "ব্লকারের কার্যকর ফিচার", "note": "LustManager", "file": "/reels/blocker-features.mp4"},
+    {"id": "irreplaceable", "category": "talk-edits", "title": "Some things cannot be replaced", "note": "21-second spec edit of a talk", "file": "/reels/irreplaceable.mp4"},
+    {"id": "self-talk", "category": "motion-graphics", "title": "নিজের সাথে এতো কথা বইলেন না", "note": "Motion graphics · LustManager", "instagram": "DgaTOwoRTBs", "hidden": true},
+    {"id": "kudrishti", "category": "motion-graphics", "title": "কুদৃষ্টির কুফল", "note": "Motion graphics · LustManager", "instagram": "DfpkvK2xQdA", "hidden": true},
+    {"id": "minaret", "category": "story", "title": "The minaret", "note": "Story reminder · LustManager", "instagram": "DgWg4TOsCmR", "hidden": true},
+    {"id": "attention", "category": "story", "title": "Attention is the new currency", "note": "Cinematic short", "instagram": "DcP27JIH2fg", "hidden": true},
+    {"id": "perfume-ad", "category": "ads", "title": "AI perfume ad", "note": "Concept ad · Midjourney, Veo, CapCut", "instagram": "DXH2Bp_EV-q", "hidden": true},
+    {"id": "wafilife-campaigns", "category": "ads", "title": "Wafilife campaigns", "note": "Campaigns I directed and designed", "instagram": "DasKfxSRVk5", "hidden": true},
+    {"id": "somokalin-books", "category": "ads", "title": "Children’s book promo", "note": "For Somokalin Prokashon", "instagram": "DdiaYBLx1bv", "hidden": true},
+    {"id": "coward-revolutionary", "category": "long", "title": "একজন কাপুরুষের বিপ্লবী হয়ে ওঠার গল্প", "note": "LustManager", "youtube": "XMk9lBTKtvU"},
+    {"id": "napoleon-alexander", "category": "long", "title": "নেপোলিয়ন ও আলেকজান্ডার যেখানে হেরেছেন, সেখানে তিনি অপরাজেয়", "note": "Wafilife", "youtube": "_LYxnJ2IvoQ"},
+    {"id": "seventeen-riders", "category": "long", "title": "১৭ জন অশ্বারোহী ও হারিয়ে যাওয়া এক স্বর্ণযুগ", "note": "Wafilife · অজানা ইতিহাস, পর্ব ৩", "youtube": "5GnEbNhKqW0"},
+    {"id": "sultan-brother", "category": "long", "title": "শত্রুকেও যে সুলতান নিজের ভাইয়ের মতো ভালোবাসতেন", "note": "Wafilife", "youtube": "wyFkxbF5IBo"}
+  ]
+}

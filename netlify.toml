@@ -5,19 +5,24 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# syeedfahim-resources.netlify.app is the short link to the resource hub.
-# Its home goes to the hub on the main site; old /p/<slug>/ DM links follow to the main site.
-# /posts/*.jpg images are NOT redirected, so image URLs on either address keep working.
+# The old short link now opens the portfolio.
 [[redirects]]
   from = "https://syeedfahim-resources.netlify.app/"
-  to = "https://syeedfahim.netlify.app/resources/"
+  to = "https://syeedfahim.netlify.app/"
   status = 301
   force = true
 
+# The resource hub was removed; links already shared (DMs, bio, pins) land on the home page.
 [[redirects]]
-  from = "https://syeedfahim-resources.netlify.app/p/*"
-  to = "https://syeedfahim.netlify.app/p/:splat"
-  status = 301
+  from = "/resources/*"
+  to = "/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/p/*"
+  to = "https://syeedfahim.netlify.app/"
+  status = 302
   force = true
 
 # Slide images must stay plain, public JPEGs (Instagram's publishing API fetches them).

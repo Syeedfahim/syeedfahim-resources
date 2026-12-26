@@ -2,10 +2,9 @@
 import Icon from './Icon.astro';
 const path = Astro.url.pathname;
 const links = [
+  { href: '/reels/', label: 'Reels', match: '/reels' },
   { href: '/work/', label: 'Work', match: '/work' },
   { href: '/#services', label: 'Services' },
-  { href: '/resources/', label: 'Free resources', match: '/resources' },
-  { href: '/#drops', label: 'Daily drops' },
   { href: '/#about', label: 'About' },
 ];
 ---
@@ -13,7 +12,7 @@ const links = [
   <div class="container nav__inner">
     <a class="nav__brand" href="/" aria-label="Syeed Hossain Fahim — home">
       <span class="nav__mark" aria-hidden="true">SH</span>
-      <span class="nav__name">Syeed Hossain Fahim<small>AI Visual Storyteller</small></span>
+      <span class="nav__name">Syeed Hossain Fahim<small>Video Editor</small></span>
     </a>
     <nav aria-label="Main">
       <ul class="nav__links" id="nav-links">

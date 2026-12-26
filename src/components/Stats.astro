@@ -1,11 +1,12 @@
 ---
-import { resources, posts, CATEGORIES } from '../lib/data';
-// Real numbers only: the first three are computed from the data files.
+import { REELS } from '../lib/reels';
+import { BRANDS } from '../data/work';
+// Real numbers only.
 const stats = [
-  { n: resources.length, label: 'Free resources', note: 'with official links' },
-  { n: posts.length, label: posts.length === 1 ? 'Daily post' : 'Daily posts', note: 'and counting' },
-  { n: CATEGORIES.length, label: 'Categories', note: 'AI tools to Figma plugins' },
+  { n: REELS.length, label: 'Videos to watch', note: 'reels and long videos' },
+  { n: BRANDS.length, label: 'Brand identities', note: 'designed from scratch' },
   { n: 1000000, label: 'Monthly views', note: 'on Pinterest', compact: true },
+  { n: 300000, label: 'Monthly views', note: '“They Call Him” series', compact: true, suffix: '+' },
 ];
 const compact = (v: number) => new Intl.NumberFormat('en', { notation: 'compact' }).format(v);
 ---
@@ -14,7 +15,7 @@ const compact = (v: number) => new Intl.NumberFormat('en', { notation: 'compact'
     <ul class="stats__grid" data-stagger="100">
       {stats.map((s) => (
         <li class="stat" data-reveal>
-          <span class="stat__n" data-count={s.n} {...(s.compact ? { 'data-compact': '' } : {})}>{s.compact ? compact(s.n) : s.n}</span>
+          <span class="stat__n" data-count={s.n} {...(s.compact ? { 'data-compact': '' } : {})} data-suffix={s.suffix}>{s.compact ? compact(s.n) : s.n}{s.suffix}</span>
           <span class="stat__label">{s.label}</span>
           <span class="stat__note">{s.note}</span>
         </li>

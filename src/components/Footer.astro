@@ -1,14 +1,13 @@
 ---
-import { posts, thumb } from '../lib/data';
 import { PROFILE } from '../data/work';
+import { STRIP } from '../data/strip';
+import { CATEGORIES } from '../lib/reels';
 import Icon from './Icon.astro';
-// Mosaic of post slides; repeat to fill a long strip.
-let tiles = posts.flatMap((p) => p.slides.slice(0, 4).map((s) => ({ src: thumb(s), href: `/p/${p.slug}/` }))).slice(0, 16);
-while (tiles.length > 0 && tiles.length < 10) tiles = tiles.concat(tiles);
+const tiles = STRIP;
 const year = new Date().getFullYear();
 const cols = [
-  { title: 'Explore', links: [['Work', '/work/'], ['Services', '/#services'], ['Free resources', '/resources/'], ['Daily drops', '/#drops'], ['About', '/#about']] },
-  { title: 'Resources', links: [['AI tools', '/resources/#cat-ai-tools'], ['Prompts', '/resources/#cat-prompts'], ['GitHub repos', '/resources/#cat-github'], ['Fonts', '/resources/#cat-fonts'], ['Figma plugins', '/resources/#cat-figma-plugins']] },
+  { title: 'Explore', links: [['Reels', '/reels/'], ['Work', '/work/'], ['Services', '/#services'], ['About', '/#about']] },
+  { title: 'Video editing', links: CATEGORIES.map((c) => [c.name, `/reels/#${c.id}`]) },
   { title: 'Connect', links: [['Instagram', PROFILE.instagram], ['LinkedIn', PROFILE.linkedin], ['WhatsApp', PROFILE.whatsapp], ['Email', `mailto:${PROFILE.email}`]] },
 ];
 ---
@@ -18,7 +17,7 @@ const cols = [
       {[0, 1].map(() => (
         <div class="marquee__track">
           {tiles.map((t, i) => (
-            <a href={t.href} tabindex="-1" class:list={['tile', { 'tile--up': i % 2 === 1 }]}>
+            <a href="/work/" tabindex="-1" class:list={['tile', { 'tile--up': i % 2 === 1 }]}>
               <img src={t.src} alt="" width="480" height="600" loading="lazy" decoding="async" />
             </a>
           ))}
@@ -29,7 +28,7 @@ const cols = [
   <div class="container footer__grid">
     <div class="footer__brand">
       <a href="/" class="footer__name">Syeed Hossain Fahim</a>
-      <p class="muted">AI visual storyteller & content developer. Free design resources, every single day.</p>
+      <p class="muted">Video editor, AI visual storyteller and content developer from Dhaka.</p>
       <span class="pill-live">Available for work</span>
     </div>
     {cols.map((c) => (
@@ -44,7 +43,7 @@ const cols = [
     ))}
   </div>
   <div class="container footer__legal">
-    <p>© {year} Syeed Hossain Fahim · Designed & built in Dhaka. Resources belong to their creators; links go to the official sources.</p>
+    <p>© {year} Syeed Hossain Fahim · Designed & built in Dhaka.</p>
     <p class="footer__right">
       <button class="footer__motion" type="button" data-motion-toggle aria-pressed="false">Motion: <span data-motion-label>On</span></button>
       <a href="/sitemap.xml">Sitemap</a>

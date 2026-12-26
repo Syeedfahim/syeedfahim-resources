@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import ReelCard from '../components/ReelCard.astro';
+import ReelModal from '../components/ReelModal.astro';
+import Contact from '../components/Contact.astro';
+import { CATEGORIES } from '../lib/reels';
+---
+<Base title="Reels" description="Video edits by Syeed Hossain Fahim: talking-head edits, talk edits and history videos. Tap any video to watch.">
+  <section class="reels-hero grain" aria-labelledby="page-title">
+    <div class="container">
+      <span class="pill-live" data-reveal>Video editing</span>
+      <h1 id="page-title" class="h-display" data-split>Reels that <span class="serif">hold attention.</span></h1>
+      <p class="lede" data-reveal>Pick a category and tap any video to watch it here.</p>
+      <nav aria-label="Video categories" data-reveal>
+        <ul class="jump">
+          {CATEGORIES.map((c) => <li><a href={`#${c.id}`}>{c.name} <span>{c.reels.length}</span></a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  {CATEGORIES.map((c) => (
+    <section class="cat" id={c.id} aria-labelledby={`${c.id}-title`}>
+      <div class="container">
+        <div class="cat__head">
+          <h2 id={`${c.id}-title`} class="h-2" data-reveal>{c.name}</h2>
+          <p class="muted" data-reveal>{c.text}</p>
+        </div>
+        <ul class:list={['grid', { 'grid--wide': c.reels.every((r) => r.wide) }]} data-stagger="80">
+          {c.reels.map((r) => <li data-reveal><ReelCard reel={r} /></li>)}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <ReelModal />
+  <Contact />
+</Base>
+
+<style>
+  .reels-hero { position: relative; padding-top: calc(110px + clamp(2rem, 1rem + 4vw, 5rem)); padding-bottom: var(--s-7); background: radial-gradient(50% 70% at 85% 0%, rgb(10 61 143 / 0.8), transparent 70%), var(--bg); overflow: hidden; }
+  .reels-hero .h-display { margin-top: var(--s-5); }
+  .reels-hero .lede { margin-top: var(--s-5); max-width: 52ch; }
+  .jump { list-style: none; padding: 0; margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .jump a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--border-strong); text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: background-color 0.2s; }
+  .jump a:hover { background: var(--glass-hover); }
+  .jump span { color: var(--accent); }
+  .cat { padding-block: var(--s-7); scroll-margin-top: 90px; border-top: 1px solid var(--border); }
+  .cat__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-5); max-width: 60ch; }
+  .grid { list-style: none; padding: 0; display: grid; gap: var(--gutter); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid--wide { grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .grid--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .grid--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

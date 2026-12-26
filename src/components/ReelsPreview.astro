@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import ReelCard from './ReelCard.astro';
+import ReelModal from './ReelModal.astro';
+import { CATEGORIES } from '../lib/reels';
+const short = CATEGORIES.filter((c) => c.id !== 'long');
+// Own-file videos first (they have real covers), then fill from the other categories.
+const picks = [...short.flatMap((c) => c.reels).filter((r) => r.file), ...short.map((c) => c.reels[0]).filter((r) => !r.file)].slice(0, 4);
+---
+<section class="section theme-dark" id="reels" aria-labelledby="reels-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow" data-reveal>Video editing</p>
+        <h2 id="reels-title" class="h-1" data-split>Edits that <span class="serif">keep people watching.</span></h2>
+      </div>
+      <a class="btn btn-ghost" href="/reels/" data-reveal data-magnetic>All reels <Icon name="arrow-right" /></a>
+    </div>
+    <ul class="picks" data-stagger="80">
+      {picks.map((r) => <li data-reveal><ReelCard reel={r} /></li>)}
+    </ul>
+  </div>
+</section>
+<ReelModal />
+
+<style>
+  .picks { list-style: none; padding: 0; display: grid; gap: var(--gutter); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 900px) { .picks { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>

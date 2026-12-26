@@ -7,8 +7,7 @@
     "dev": "astro dev",
     "build": "node scripts/check-data.mjs && astro build",
     "preview": "astro preview",
-    "check:data": "node scripts/check-data.mjs",
-    "thumbs": "node scripts/fetch-thumbs.mjs"
+    "check:data": "node scripts/check-data.mjs"
   },
   "engines": {
     "node": ">=22"

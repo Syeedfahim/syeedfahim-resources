@@ -2,7 +2,7 @@
 
 export const PROFILE = {
   name: 'Syeed Hossain Fahim',
-  role: 'AI Visual Storyteller & Content Developer',
+  role: 'Video Editor, AI Visual Storyteller & Content Developer',
   location: 'Dhaka, Bangladesh',
   email: 'sdfahim4200@gmail.com',
   phone: '+880 1831 141481',
@@ -27,8 +27,6 @@ export const GALLERY: WorkItem[] = [
 export const THUMBNAILS = ['/work/thumb-1.webp', '/work/thumb-2.webp', '/work/thumb-3.webp', '/work/thumb-4.webp'];
 export const THUMB_LINK = 'https://www.behance.net/gallery/253848913/ITS-Academy-Educational-YouTube-Thumbnail-Design';
 
-export const VIDEOS = ['XMk9lBTKtvU', '_LYxnJ2IvoQ', '5GnEbNhKqW0', 'wyFkxbF5IBo'];
-
 export const BRANDS = [
   { name: 'Aiyaan', tag: 'Home decor · Creative direction', img: '/work/brand-aiyaan.webp', href: 'https://www.facebook.com/shopaiyaan', text: 'Complete brand identity for a home decor company, where I work as Creative Director.' },
   { name: 'Frizo', tag: 'Branding · Logo', img: '/work/brand-frizo.webp', href: 'https://www.facebook.com/frizobd', text: 'A modern, refreshing identity built on clean typography and a vibrant palette.' },
@@ -40,11 +38,11 @@ export const BRANDS = [
 ];
 
 export const SERVICES = [
+  { title: 'Video editing & motion', text: 'Reels, talk edits, motion graphics and story-led videos with After Effects, CapCut and AI video tools.', img: '/work/wallframes.webp' },
   { title: 'AI ad creatives', text: 'Product and campaign visuals made with AI and finished by hand — perfume, fashion, footwear and more.', img: '/work/attar-fragrance.webp' },
   { title: 'Social media campaigns', text: 'Carousels, banners and launch posts that stop the scroll and stay on brand.', img: '/work/book-campaign.webp' },
   { title: 'Brand identity', text: 'Logos and visual systems for shops, studios and services — from scratch.', img: '/work/brand-aiyaan.webp' },
   { title: 'YouTube thumbnails', text: 'Bold, readable thumbnails in Bangla and English that earn the click.', img: '/work/thumb-2.webp' },
-  { title: 'Motion & storytelling', text: 'Motion graphics and story-led videos with After Effects, CapCut and AI video tools.', img: '/work/wallframes.webp' },
 ];
 
 export const VALUES = ['Halal-first visuals', 'No music', 'No female faces', 'People from behind or as silhouettes'];
