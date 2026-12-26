@@ -2,7 +2,7 @@
 
 export const PROFILE = {
   name: 'Syeed Hossain Fahim',
-  role: 'Video Editor, AI Visual Storyteller & Content Developer',
+  role: 'Video Editor & Visual Storyteller',
   location: 'Dhaka, Bangladesh',
   email: 'sdfahim4200@gmail.com',
   phone: '+880 1831 141481',
@@ -38,11 +38,11 @@ export const BRANDS = [
 ];
 
 export const SERVICES = [
-  { title: 'Video editing & motion', text: 'Reels, talk edits, motion graphics and story-led videos with After Effects, CapCut and AI video tools.', img: '/work/wallframes.webp' },
-  { title: 'AI ad creatives', text: 'Product and campaign visuals made with AI and finished by hand — perfume, fashion, footwear and more.', img: '/work/attar-fragrance.webp' },
-  { title: 'Social media campaigns', text: 'Carousels, banners and launch posts that stop the scroll and stay on brand.', img: '/work/book-campaign.webp' },
-  { title: 'Brand identity', text: 'Logos and visual systems for shops, studios and services — from scratch.', img: '/work/brand-aiyaan.webp' },
-  { title: 'YouTube thumbnails', text: 'Bold, readable thumbnails in Bangla and English that earn the click.', img: '/work/thumb-2.webp' },
+  { title: 'Talking-head edits', text: 'Your speaker video with captions, motion graphics, app screens and sound design.', img: '/reels/new-year-2027.webp' },
+  { title: 'Talks to shorts', text: 'Talks and podcasts cut into short videos with kinetic type and visual metaphors.', img: '/reels/irreplaceable.webp' },
+  { title: 'Motion graphics', text: 'Animated type and scenes for promos, reminders and product features.', img: '/reels/blocker-features.webp' },
+  { title: 'AI ad creatives', text: 'Product visuals and video ads made with AI and finished by hand.', img: '/work/attar-fragrance.webp' },
+  { title: 'Design & thumbnails', text: 'Social campaigns, brand identity and YouTube thumbnails in Bangla and English.', img: '/work/thumb-2.webp' },
 ];
 
 export const VALUES = ['Halal-first visuals', 'No music', 'No female faces', 'People from behind or as silhouettes'];
@@ -54,7 +54,7 @@ export const EXPERIENCE = [
   { when: "Jan '20 — Jan '22", role: 'Junior Graphics Designer', org: 'Connecting Disorder · Youth voluntary org', points: ['Awareness posters, digital graphics and event materials supporting people with autism and communication disorders.'] },
 ];
 
-export const TOOLS = ['Photoshop', 'Illustrator', 'After Effects', 'CapCut', 'ChatGPT', 'Gemini', 'Google Flow', 'Midjourney', 'Magnific', 'NotebookLM'];
+export const TOOLS = ['After Effects', 'CapCut', 'Photoshop', 'Illustrator', 'ChatGPT', 'Gemini', 'Google Flow', 'Midjourney', 'Magnific', 'NotebookLM'];
 
 export const EDUCATION = [
   { when: "Jan '25 — Jan '26 · Ongoing", title: 'MSS in Communication Disorders', org: 'University of Dhaka' },

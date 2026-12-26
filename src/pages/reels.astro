@@ -10,7 +10,7 @@ import { CATEGORIES } from '../lib/reels';
     <div class="container">
       <span class="pill-live" data-reveal>Video editing</span>
       <h1 id="page-title" class="h-display" data-split>Reels that <span class="serif">hold attention.</span></h1>
-      <p class="lede" data-reveal>Pick a category and tap any video to watch it here.</p>
+      <p class="lede" data-reveal>Edits for speakers, creators and brands. Tap any video to watch it here, and DM “EDIT” if you need one like it.</p>
       <nav aria-label="Video categories" data-reveal>
         <ul class="jump">
           {CATEGORIES.map((c) => <li><a href={`#${c.id}`}>{c.name} <span>{c.reels.length}</span></a></li>)}

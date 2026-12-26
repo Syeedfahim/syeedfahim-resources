@@ -1,6 +1,5 @@
 ---
-import { PROFILE } from '../data/work';
-import { STRIP as cards } from '../data/strip';
+import { FRAMES as cards } from '../data/frames';
 import Icon from './Icon.astro';
 ---
 <!-- Header from syeedfahim.netlify.app: big portrait behind the title, moves gently with the mouse -->
@@ -19,16 +18,16 @@ import Icon from './Icon.astro';
     <div class="hero__left">
       <p class="hero__eyebrow hero__in" style="--d:0"><span class="pulse"></span> Available for Work · Dhaka</p>
       <h1 id="hero-title" class="hero__title">
-        <span class="line"><span class="hero__in" style="--d:1">Visual <span class="shimmer">Storyteller</span></span></span>
-        <span class="line"><span class="hero__in" style="--d:2">&amp; Content Developer</span></span>
+        <span class="line"><span class="hero__in" style="--d:1">Video <span class="shimmer">Editor</span></span></span>
+        <span class="line"><span class="hero__in" style="--d:2">&amp; Visual Storyteller</span></span>
       </h1>
     </div>
     <div class="hero__right hero__in" style="--d:4">
-      <p>I’m <strong>Syeed Hossain Fahim</strong> — blending design and content development. Currently serving as Content Developer at <strong>lustmanager.com</strong>, while exploring the intersection of AI, visuals and video storytelling.</p>
+      <p>I’m <strong>Syeed Hossain Fahim</strong>. I edit talking-head videos, talks and Islamic content into short videos people actually finish, with kinetic type, motion graphics and sound design. Content Developer at <strong>lustmanager.com</strong>.</p>
       <div class="hero__ctas">
-        <a class="btn btn-primary" href="/reels/" data-magnetic>Watch my reels <Icon name="arrow-right" /></a>
-        <a class="btn btn-ghost" href="/work/" data-magnetic>View work</a>
-        <a class="btn btn-ghost" href={PROFILE.linkedin} target="_blank" rel="noopener">LinkedIn <Icon name="linkedin" /></a>
+        <a class="btn btn-primary" href="/reels/" data-magnetic>Watch my edits <Icon name="arrow-right" /></a>
+        <a class="btn btn-ghost" href="/#contact" data-magnetic>Get an edit</a>
+        <a class="btn btn-ghost" href="/work/" data-magnetic>Design work</a>
       </div>
     </div>
   </div>
@@ -38,20 +37,20 @@ import Icon from './Icon.astro';
 {cards.length > 0 && (
   <section class="spin" data-spin aria-labelledby="spin-title">
     <div class="container spin__label">
-      <h2 id="spin-title" class="eyebrow">Selected frames</h2>
-      <a href="/work/">See all work →</a>
+      <h2 id="spin-title" class="eyebrow">From my edits</h2>
+      <a href="/reels/">Watch them all →</a>
     </div>
     <div
       class="spin__stage"
       tabindex="0"
       role="region"
       aria-roledescription="carousel"
-      aria-label="Selected work. Drag, or use the left and right arrow keys to spin. Press Enter to open the work page."
+      aria-label="Frames from my videos. Drag, or use the left and right arrow keys to spin. Press Enter to open the reels page."
       data-stage
     >
       <div class="spin__ring" data-ring style={`--n:${cards.length}`}>
         {cards.map((c, i) => (
-          <a class="spin__card" href="/work/" tabindex="-1" style={`--i:${i}`} draggable="false" data-card>
+          <a class="spin__card" href="/reels/" tabindex="-1" style={`--i:${i}`} draggable="false" data-card>
             <img src={c.src} alt={c.title} width="480" height="600" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" draggable="false" />
           </a>
         ))}
@@ -122,7 +121,7 @@ import Icon from './Icon.astro';
   @keyframes rise-line { from { transform: translateY(110%) rotate(2deg); } }
   @keyframes pop { from { opacity: 0; scale: 1.08; filter: blur(10px); } }
 
-  /* 3D carousel of selected work */
+  /* 3D carousel of frames from the videos */
   .spin { position: relative; z-index: 2; background: var(--bg); padding: var(--s-4) 0 var(--s-6); margin-top: -24px; overflow-x: clip; }
   .spin__label { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); }
   .spin__label a { color: var(--accent); font-weight: 600; font-size: 0.9rem; text-decoration: none; }
