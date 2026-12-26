@@ -28,7 +28,7 @@ export const THUMBNAILS = ['/work/thumb-1.webp', '/work/thumb-2.webp', '/work/th
 export const THUMB_LINK = 'https://www.behance.net/gallery/253848913/ITS-Academy-Educational-YouTube-Thumbnail-Design';
 
 export const BRANDS = [
-  { name: 'Aiyaan', tag: 'Home decor · Creative direction', img: '/work/brand-aiyaan.webp', href: 'https://www.facebook.com/shopaiyaan', text: 'Complete brand identity for a home decor company, where I work as Creative Director.' },
+  { name: 'Aiyaan', tag: 'Home decor · Creative direction', img: '/work/brand-aiyaan.webp', href: 'https://www.facebook.com/shopaiyaan', text: 'Complete brand identity for a home decor company, where I worked as Creative Director.' },
   { name: 'Frizo', tag: 'Branding · Logo', img: '/work/brand-frizo.webp', href: 'https://www.facebook.com/frizobd', text: 'A modern, refreshing identity built on clean typography and a vibrant palette.' },
   { name: 'Ecommetrix', tag: 'Corporate · Visual identity', img: '/work/brand-ecommetrix.webp', href: 'https://www.facebook.com/ecommetrix/', text: 'Complete visual identity for an e-commerce solutions provider.' },
   { name: '5menstudio', tag: 'Studio branding', img: '/work/brand-5menstudio.webp', href: 'https://www.facebook.com/fivemenstudiobd', text: 'Logo and identity for a production house — minimal and bold.' },
@@ -45,11 +45,11 @@ export const SERVICES = [
   { title: 'Design & thumbnails', text: 'Social campaigns, brand identity and YouTube thumbnails in Bangla and English.', img: '/work/thumb-2.webp' },
 ];
 
-export const VALUES = ['Halal-first visuals', 'No music', 'No female faces', 'People from behind or as silhouettes'];
+export const VALUES = ['Halal-first visuals', 'No music', 'No female faces'];
 
 export const EXPERIENCE = [
   { when: 'Present', role: 'Content Developer', org: 'lustmanager.com · Remote', now: true, points: ['Developing engaging digital content and creative strategies.', 'Producing AI-assisted media, graphics and marketing materials.'] },
-  { when: "Mar '21 — Present", role: 'Creative Director & Founder', org: 'Aiyaan — Home Decor · Dhaka', now: true, points: ['Founded and led a home decor brand, managing all creative direction.', 'Overseeing product packaging and social media campaigns.'] },
+  { when: "Mar '21 — Dec '26", role: 'Creative Director & Founder', org: 'Aiyaan — Home Decor · Dhaka', points: ['Founded and led a home decor brand, managing all creative direction.', 'Oversaw product packaging and social media campaigns.'] },
   { when: "Aug '24 — Jun '26", role: 'Graphics Designer', org: 'Wafilife — E-commerce · Dhaka', points: ['Promotional banners, product visuals and campaign creatives.', 'AI-assisted video content and motion graphics for social media.'] },
   { when: "Jan '20 — Jan '22", role: 'Junior Graphics Designer', org: 'Connecting Disorder · Youth voluntary org', points: ['Awareness posters, digital graphics and event materials supporting people with autism and communication disorders.'] },
 ];
