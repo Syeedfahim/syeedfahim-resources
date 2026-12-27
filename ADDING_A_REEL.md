@@ -23,3 +23,7 @@ A new category is one more line under `categories`; it shows once it has a video
 Set `"hidden": true` on an entry to keep it off the site.
 
 Rules: real work only; no female faces in covers.
+
+## Two-language sample
+
+The "Two languages" section reads `bilingual` in `src/data/reels.json`. To swap the sample, replace `public/reels/<id>.mp4` and `<id>.webp` for each version and update `title` there.

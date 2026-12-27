@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ReelCard from '../components/ReelCard.astro';
+import Bilingual from '../components/Bilingual.astro';
 import ReelModal from '../components/ReelModal.astro';
 import Contact from '../components/Contact.astro';
 import { CATEGORIES } from '../lib/reels';
@@ -13,11 +14,14 @@ import { CATEGORIES } from '../lib/reels';
       <p class="lede" data-reveal>Edits for speakers, creators and brands. Tap any video to watch it here, and DM “EDIT” if you need one like it.</p>
       <nav aria-label="Video categories" data-reveal>
         <ul class="jump">
+          <li><a href="#two-languages">Two languages <span>2</span></a></li>
           {CATEGORIES.map((c) => <li><a href={`#${c.id}`}>{c.name} <span>{c.reels.length}</span></a></li>)}
         </ul>
       </nav>
     </div>
   </section>
+
+  <Bilingual />
 
   {CATEGORIES.map((c) => (
     <section class="cat" id={c.id} aria-labelledby={`${c.id}-title`}>

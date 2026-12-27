@@ -7,6 +7,13 @@
     {"id": "ads", "name": "Ads & promos", "text": "Product, book and campaign videos for brands."},
     {"id": "long", "name": "Long videos", "text": "History and storytelling videos on YouTube."}
   ],
+  "bilingual": {
+    "title": "Umar (ra) and the plague",
+    "versions": [
+      {"id": "umar-bn", "label": "বাংলা", "lang": "bn", "file": "/reels/umar-bn.mp4"},
+      {"id": "umar-en", "label": "English", "lang": "en", "file": "/reels/umar-en.mp4"}
+    ]
+  },
   "reels": [
     {"id": "video-for-you", "category": "talking-head", "title": "এই ভিডিওটা তোমার জন্য", "note": "LustManager", "file": "/reels/video-for-you.mp4"},
     {"id": "new-year-2027", "category": "talking-head", "title": "নতুন বছর ২০২৭", "note": "LustManager", "file": "/reels/new-year-2027.mp4"},

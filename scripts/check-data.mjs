@@ -21,6 +21,10 @@ for (const r of data.reels) {
   if (code && !/^[\w-]+$/.test(code)) errors.push(`${where}: use only the video code, not the whole link`);
 }
 
+for (const v of data.bilingual?.versions ?? []) {
+  if (!existsSync('public' + v.file)) errors.push(`bilingual "${v.id}": video not found: public${v.file}`);
+}
+
 if (errors.length) {
   console.error(`\n✖ Data check failed (${errors.length}):\n  - ` + errors.join('\n  - ') + '\n');
   process.exit(1);
