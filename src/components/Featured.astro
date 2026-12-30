@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import { REELS } from '../lib/reels';
+const film = REELS.find((r) => r.id === 'tahajjud');
+---
+{film && (
+<section class="section theme-dark feat" id="featured" aria-labelledby="feat-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow" data-reveal>Featured story</p>
+        <h2 id="feat-title" class="h-1">Stories that <span class="serif">stay with you.</span></h2>
+      </div>
+      <a class="btn btn-ghost" href="/reels/#story" data-reveal data-magnetic>See it in Reels <Icon name="arrow-right" /></a>
+    </div>
+    <a class="feat__screen" data-reveal href={film.href} data-reel={film.embed} data-video="1" data-wide="1" data-poster={film.cover} data-title={film.title} aria-label={`Watch: ${film.title}`}>
+      <img src={film.cover} alt="" width="1600" height="900" loading="lazy" decoding="async" />
+      <span class="feat__play" aria-hidden="true">▶</span>
+      <span class="feat__time">1:20</span>
+    </a>
+    <div class="feat__info" data-reveal>
+      <p class="feat__title" lang="bn">{film.title}</p>
+      <p class="muted">A cinematic Bangla story about breaking free from a screen addiction, with voiceover, layered scenes, motion type and sound design. Made for LustManager.</p>
+    </div>
+  </div>
+</section>
+)}
+
+<style>
+  .feat__screen { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: var(--radius-l); overflow: hidden; border: 1px solid var(--border-strong); box-shadow: 0 40px 90px -30px rgb(91 140 255 / 0.45); transition: border-color 0.3s; }
+  .feat__screen:hover { border-color: var(--glow); }
+  .feat__screen img { width: 100%; height: 100%; object-fit: cover; transition: scale 0.8s var(--ease-out); }
+  .feat__screen:hover img { scale: 1.03; }
+  .feat__play { position: absolute; left: clamp(12px, 3vw, 32px); bottom: clamp(12px, 3vw, 32px); width: clamp(48px, 7vw, 76px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; padding-left: 4px; background: var(--text); color: var(--bg); box-shadow: 0 0 0 8px rgb(3 7 18 / 0.4); }
+  .feat__time { position: absolute; right: clamp(12px, 3vw, 32px); bottom: clamp(12px, 3vw, 32px); padding: 4px 12px; border-radius: 999px; background: rgb(3 7 18 / 0.75); font-size: 0.8rem; font-weight: 600; }
+  .feat__info { display: grid; gap: var(--s-2); margin-top: var(--s-5); }
+  .feat__title { font-weight: 700; font-size: clamp(1.1rem, 1rem + 0.8vw, 1.6rem); }
+  .feat__info .muted { max-width: 70ch; }
+</style>

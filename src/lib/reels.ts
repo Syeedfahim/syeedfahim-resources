@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import data from '../data/reels.json';
 
-export type Reel = { id: string; category: string; title: string; note?: string; instagram?: string; youtube?: string; file?: string; hidden?: boolean };
+export type Reel = { id: string; category: string; title: string; note?: string; instagram?: string; youtube?: string; file?: string; wide?: boolean; hidden?: boolean };
 
 /** Optional cover: drop public/reels/<id>.webp (9:16) and it is used automatically. */
 const coverOf = (r: Reel) => {
@@ -12,7 +12,7 @@ const coverOf = (r: Reel) => {
 export const REELS = (data.reels as Reel[]).filter((r) => !r.hidden).map((r) => ({
   ...r,
   cover: coverOf(r),
-  wide: !!r.youtube,
+  wide: r.wide ?? !!r.youtube,
   href: r.file ?? (r.youtube ? `https://www.youtube.com/watch?v=${r.youtube}` : `https://www.instagram.com/reel/${r.instagram}/`),
   embed: r.file ?? (r.youtube
     ? `https://www.youtube-nocookie.com/embed/${r.youtube}?autoplay=1&rel=0`

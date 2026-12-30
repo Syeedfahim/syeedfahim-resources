@@ -30,7 +30,7 @@ import { CATEGORIES } from '../lib/reels';
           <h2 id={`${c.id}-title`} class="h-2" data-reveal>{c.name}</h2>
           <p class="muted" data-reveal>{c.text}</p>
         </div>
-        <ul class:list={['grid', { 'grid--wide': c.reels.every((r) => r.wide) }]} data-stagger="80">
+        <ul class:list={['grid', { 'grid--wide': c.reels.every((r) => r.wide), 'grid--one': c.reels.length === 1 && c.reels[0].wide }]} data-stagger="80">
           {c.reels.map((r) => <li data-reveal><ReelCard reel={r} /></li>)}
         </ul>
       </div>
@@ -54,5 +54,6 @@ import { CATEGORIES } from '../lib/reels';
   .grid { list-style: none; padding: 0; display: grid; gap: var(--gutter); grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid--wide { grid-template-columns: 1fr; }
   @media (min-width: 640px) { .grid--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .grid.grid--one { grid-template-columns: 1fr; max-width: 900px; }
   @media (min-width: 900px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .grid--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>

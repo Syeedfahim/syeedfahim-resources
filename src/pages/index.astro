@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import FactsMarquee from '../components/FactsMarquee.astro';
 import Stats from '../components/Stats.astro';
+import Featured from '../components/Featured.astro';
 import ReelsPreview from '../components/ReelsPreview.astro';
 import Bilingual from '../components/Bilingual.astro';
 import WorkPreview from '../components/WorkPreview.astro';
@@ -26,6 +27,7 @@ const jsonLd = {
 <Base title={SITE.title} jsonLd={jsonLd}>
   <Hero />
   <FactsMarquee />
+  <Featured />
   <ReelsPreview />
   <Bilingual />
   <WorkPreview />

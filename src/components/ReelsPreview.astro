@@ -5,7 +5,7 @@ import ReelModal from './ReelModal.astro';
 import { CATEGORIES } from '../lib/reels';
 const short = CATEGORIES.filter((c) => c.id !== 'long');
 // Own-file videos first (they have real covers), then fill from the other categories.
-const picks = [...short.flatMap((c) => c.reels).filter((r) => r.file), ...short.map((c) => c.reels[0]).filter((r) => !r.file)].slice(0, 4);
+const picks = [...short.flatMap((c) => c.reels).filter((r) => r.file && !r.wide), ...short.map((c) => c.reels[0]).filter((r) => !r.file)].slice(0, 4);
 ---
 <section class="section theme-dark" id="reels" aria-labelledby="reels-title">
   <div class="container">
