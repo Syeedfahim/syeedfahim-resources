@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+const buy = 'https://www.supportkori.com/syeedfahim/extras/living-explainer-doc-02-claude-code-skill-for-documentary-explainer-videos-qde3';
+const points = [
+  'Animated maps, kinetic text and depth pictures, timed to every word',
+  '16:9, 9:16, 1:1 and 4:5 from the same film',
+  'Bangla and Arabic lettering built in',
+  '487 sound effects, fonts and map data included',
+  'Setup guide in English and Bangla, with copy-paste starter prompts',
+];
+---
+<section class="section skills" id="skills" aria-labelledby="skills-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow" data-reveal>My skills for creators</p>
+        <h2 id="skills-title" class="h-1" data-split>Your voice in. <span class="serif">A documentary out.</span></h2>
+      </div>
+      <p class="muted" data-reveal>Living Explainer is my Claude Code skill. Give it your voice, script or topic, and it directs a full documentary-style explainer video for you.</p>
+    </div>
+
+    <article class="skill" data-reveal>
+      <img class="skill__img" src="/images/skills/living-explainer.jpg" alt="Living Explainer — documentary explainer videos made with a Claude Code skill" width="1600" height="900" loading="lazy" decoding="async" />
+      <div class="skill__body">
+        <p class="skill__tag">Living Explainer (DOC-02) · Claude Code skill</p>
+        <ul class="skill__points">
+          {points.map((p) => <li>{p}</li>)}
+        </ul>
+        <p class="skill__note">You need Claude Code with a paid Claude plan, Node.js 22+ and Chrome or Edge. The skill gives you image prompts; you add your own pictures and talking-head clip.</p>
+        <div class="skill__foot">
+          <p class="skill__price">৳350 <span>/ $3</span></p>
+          <a class="btn btn-primary" href={buy} target="_blank" rel="noopener" data-magnetic>Get the skill <Icon name="arrow-up-right" /></a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .skill {
+    display: grid; overflow: hidden; border-radius: var(--radius-l);
+    border: 1px solid var(--border); background: var(--bg-deep);
+  }
+  .skill__img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; }
+  .skill__body { padding: var(--s-6); display: grid; gap: var(--s-4); align-content: center; }
+  .skill__tag { font-family: var(--font-display); color: var(--accent); font-size: 0.9rem; letter-spacing: 0.04em; }
+  .skill__points { list-style: none; padding: 0; display: grid; gap: var(--s-2); color: var(--text-soft); }
+  .skill__points li { padding-left: 1.4em; position: relative; }
+  .skill__points li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+  .skill__note { color: var(--muted); font-size: var(--step--1); max-width: 52ch; }
+  .skill__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4); }
+  .skill__price { font-family: var(--font-display); font-size: var(--step-3); line-height: 1; }
+  .skill__price span { color: var(--muted); font-size: var(--step-1); }
+  @media (min-width: 1000px) {
+    .skill { grid-template-columns: 1.15fr 1fr; }
+    .skill__img { aspect-ratio: auto; min-height: 100%; }
+  }
+</style>
